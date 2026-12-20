@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso | Elegance Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+
+    <div class="login-card">
+        <div class="brand-icon login-logo">E</div>
+        <h1>ELEGANCE STORE</h1>
+        <p>Accede a tu cuenta</p>
+
+        <form id="login-form">
+            <label>Correo electrónico</label>
+            <input type="email" id="email" required placeholder="tu correo electrónico">
+
+            <label>Contraseña</label>
+            <input type="password" id="password" required placeholder="Tu contraseña">
+
+            <button type="submit" class="btn-primary">Iniciar sesión</button>
+        </form>
+
+        <p id="login-message" class="message"></p>
+        <a href="/">Volver al panel</a>
+        <p>¿Todavía no tienes cuenta?</p>
+        <a href="/register.html">Crear una cuenta nueva</a>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

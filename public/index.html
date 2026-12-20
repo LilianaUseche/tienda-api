@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegance Store | Administración</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">E</span>
+            <div>
+                <h2>ELEGANCE</h2>
+                <small>STORE ADMIN</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MENÚ PRINCIPAL</p>
+
+        <nav>
+            <a href="#" class="menu-link active" data-section="dashboard">▦ Dashboard</a>
+            <a href="#" class="menu-link" data-section="products">♧ Productos</a>
+            <a href="#" class="menu-link" data-section="users">♙ Usuarios</a>
+            <a href="#" class="menu-link" data-section="favorites">♡ Favoritos</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>GESTIÓN DE TIENDA</p>
+            <small>Panel de administración</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p>Bienvenido al panel de administración</p>
+            </div>            
+                <div class="admin-info">
+                    <span>●</span>
+                    <div>
+                        <strong id="user-name">Mi cuenta</strong>
+                        <small id="user-role">Tienda online</small>
+                    </div>
+                    <button class="btn-secondary" id="logout-button">Cerrar sesión</button>
+                </div>
+        </header>
+
+        <section id="dashboard-section" class="content-section">
+
+            <div class="welcome">
+                <div>
+                    <span>BIENVENIDO A ELEGANCE STORE</span>
+                    <h2>Gestiona tu tienda con estilo.</h2>
+                    <p>Administra productos, usuarios e imágenes desde un solo lugar.</p>
+                </div>
+                <div class="welcome-decoration">E</div>
+            </div>
+
+            <div class="stats">
+                <article class="stat-card">
+                    <span>PRODUCTOS</span>
+                    <h2 id="total-products">0</h2>
+                    <p>Productos registrados</p>
+                </article>
+
+                <article class="stat-card">
+                    <span>USUARIOS</span>
+                    <h2 id="total-users">—</h2>
+                    <p>Usuarios registrados</p>
+                </article>
+
+                <article class="stat-card">
+                    <span>ESTADO API</span>
+                    <h2 id="api-status">...</h2>
+                    <p>Conexión del servidor</p>
+                </article>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Productos recientes</h2>
+                        <p>Productos registrados en la tienda</p>
+                    </div>
+                    <button class="btn-primary" data-section="products">
+                        Ver productos
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>IMAGEN</th>
+                                <th>REFERENCIA</th>
+                                <th>PRODUCTO</th>
+                                <th>CATEGORÍA</th>
+                                <th>PRECIO</th>
+                                <th>STOCK</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboard-products"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+<section id="products-section" class="content-section">
+    <div class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Gestión de productos</h2>
+                <p>Crear, consultar, modificar y eliminar productos</p>
+            </div>
+
+            <button class="btn-primary" id="new-product">
+                + Nuevo producto
+            </button>
+        </div>
+
+        <form id="product-form" class="product-form hidden" enctype="multipart/form-data">
+            <h3 id="form-title">Nuevo producto</h3>
+
+            <input type="hidden" id="product-id">
+
+            <div class="product-fields">
+                <input id="reference" placeholder="Referencia" required>
+                <input id="name" placeholder="Nombre" required>
+                <input id="description" placeholder="Descripción" required>
+                <input id="price" type="number" min="0" step="0.01" placeholder="Precio" required>
+                <input id="category" placeholder="Categoría" required>
+                <input id="material" placeholder="Material" required>
+                <input id="color" placeholder="Color" required>
+                <input id="stock" type="number" min="0" placeholder="Stock" required>
+            </div>
+
+            <label for="image">Fotografía del producto</label>
+            <input type="file" id="image" accept="image/jpeg,image/png,image/webp">
+
+            <div class="form-buttons">
+                <button type="submit" class="btn-primary">Guardar producto</button>
+                <button type="button" class="btn-secondary" id="cancel-product">Cancelar</button>
+            </div>
+        </form>
+
+        <p id="products-message" class="message"></p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>IMAGEN</th>
+                        <th>REFERENCIA</th>
+                        <th>NOMBRE</th>
+                        <th>CATEGORÍA</th>
+                        <th>PRECIO</th>
+                        <th>STOCK</th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody id="products-table"></tbody>
+            </table>
+        </div>
+
+    </div>
+</section>
+
+
+        
+<section id="users-section" class="content-section hidden">
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Gestión de usuarios</h2>
+                <p>Consulta y administra las cuentas registradas</p>
+            </div>
+            <button class="btn-primary" id="refresh-users">Actualizar</button>
+        </div>
+
+        <p id="users-message" class="message"></p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>IMAGEN</th>
+                        <th>NOMBRE</th>
+                        <th>CORREO</th>
+                        <th>ROL</th>
+                        <th>REGISTRO</th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody id="users-table"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+
+
+<section id="favorites-section" class="content-section hidden">
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Mis productos favoritos</h2>
+                <p>Productos guardados en tu lista personal</p>
+            </div>
+            <button class="btn-primary" id="refresh-favorites">
+                Actualizar favoritos
+            </button>
+        </div>
+
+        <p id="favorites-message" class="message"></p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>IMAGEN</th>
+                        <th>REFERENCIA</th>
+                        <th>PRODUCTO</th>
+                        <th>CATEGORÍA</th>
+                        <th>PRECIO</th>
+                        <th>ACCIÓN</th>
+                    </tr>
+                </thead>
+                <tbody id="favorites-table"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+
+        <footer>
+            ELEGANCE STORE · Sistema de administración
+        </footer>
+
+    </main>
+</div>
+<script src="js/session.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/products.js"></script>
+<script src="js/users.js"></script>
+<script src="js/favorites.js"></script>
+</body>
+</html>

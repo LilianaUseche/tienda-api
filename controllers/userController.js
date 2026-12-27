@@ -6,17 +6,23 @@ const cloudinary = require('../config/cloudinary');
 // ===================================
 // FUNCION AUXILIAR: ELIMINAR IMAGEN
 // ===================================
-
 const deleteCloudinaryImage = async (public_id) => {
     if (!public_id) return;
 
     try {
-        await cloudinary.uploader.destroy(public_id);
+        const resultado = await cloudinary.uploader.destroy(public_id);
+
+        if (resultado.result !== 'ok' && resultado.result !== 'not found') {
+            throw new Error('Cloudinary no pudo eliminar la imagen.');
+        }
+
     } catch (error) {
         console.error(
             'Error al eliminar imagen de Cloudinary:',
-            error
+            error.message
         );
+
+        throw error;
     }
 };
 
@@ -220,22 +226,26 @@ const updateUserRole = async (req, res) => {
 
 // ===================================
 // 6. ELIMINAR UN USUARIO
-// SOLO ADMINISTRADORES
 // ===================================
 
 const deleteUser = async (req, res) => {
     try {
         const { id } = req.params;
 
-        // Evitar que el administrador se elimine a sí mismo
-        if (id === req.user.id) {
-            return res.status(400).json({
+        // Comprobar si quien realiza la operación es administrador
+        const esAdmin = req.user.role === 'admin';
+
+        // Comprobar si está eliminando su propia cuenta
+        const esPropietario = req.user.id === id;
+
+        // Solo puede eliminar si es administrador o dueño de la cuenta
+        if (!esAdmin && !esPropietario) {
+            return res.status(403).json({
                 success: false,
-                message: 'No puedes eliminar tu propia cuenta desde aquí'
+                message: 'No tienes permiso para eliminar esta cuenta'
             });
         }
 
-        // Buscar usuario
         const user = await User.findById(id);
 
         if (!user) {
@@ -245,24 +255,25 @@ const deleteUser = async (req, res) => {
             });
         }
 
-        // Eliminar fotografía de Cloudinary
+        // Primero eliminamos la fotografía de Cloudinary
         if (user.image && user.image.public_id) {
             await deleteCloudinaryImage(user.image.public_id);
         }
 
-        // Eliminar usuario de MongoDB
+        // Después eliminamos el usuario de MongoDB
         await user.deleteOne();
 
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
-            message: 'Usuario eliminado correctamente'
+            message: 'Cuenta eliminada correctamente'
         });
 
     } catch (error) {
-        res.status(500).json({
+        console.error('Error al eliminar usuario:', error);
+
+        return res.status(500).json({
             success: false,
-            message: 'Error al eliminar el usuario',
-            error: error.message
+            message: 'No se pudo eliminar la cuenta. Inténtalo nuevamente.'
         });
     }
 };

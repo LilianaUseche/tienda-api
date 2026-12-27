@@ -527,3 +527,18 @@ body[data-role="user"] [data-section="users"],
 body[data-role="user"] #users-section {
     display: none !important;
 }
+/* Permitir que cada usuario elimine su propia cuenta */
+body[data-role="user"] #delete-account-button {
+    display: inline-block !important;
+}
+.admin-info > div:last-child {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.admin-info {
+    align-items: center;
+    gap: 12px;
+}

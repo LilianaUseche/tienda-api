@@ -51,3 +51,40 @@ document.getElementById('logout-button').addEventListener('click', () => {
 
     window.location.replace('/login.html');
 });
+
+const deleteAccountButton = document.getElementById('delete-account-button');
+
+if (deleteAccountButton) {
+    deleteAccountButton.addEventListener('click', async () => {
+        const confirmar = confirm(
+            '¿Estás seguro de que deseas eliminar tu cuenta? Esta acción no se puede deshacer.'
+        );
+
+        if (!confirmar) return;
+
+        try {
+            const response = await fetch('/api/users/me', {
+                method: 'DELETE',
+                headers: {
+                    Authorization: `Bearer ${localStorage.getItem('token')}`
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'No se pudo eliminar la cuenta.');
+            }
+
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+
+            alert('Tu cuenta ha sido eliminada correctamente.');
+
+            window.location.replace('/register.html');
+
+        } catch (error) {
+            alert(error.message);
+        }
+    });
+}

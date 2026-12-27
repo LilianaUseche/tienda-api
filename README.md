@@ -65,7 +65,7 @@ Existe una relación entre usuarios y productos mediante el sistema de favoritos
 - Consultar usuarios (administrador).
 - Consultar un usuario por ID (administrador).
 - Modificar roles (administrador).
-- Eliminar usuarios (administrador).
+- Eliminar usuarios (todos los usuarios).
 
 ### Productos
 
